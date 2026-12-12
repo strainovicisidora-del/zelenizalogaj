@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+  <title>ZDRAVA ISHRANA</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- // bootstrap 5 css -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- // moj css -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<!-- // navigacioni meni -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">ZDRAVA ISHRANA</a>
+    
+    <!-- // dugme za meni na telefonu -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#meni">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="meni">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <!-- // aktivna stavka u meniju -->
+          <a class="nav-link active" href="#">Početna</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#recepti">Recepti</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#planovi">Planovi Ishrane</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#onama">O Nama</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#kontakt">Kontakt</a>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="btn btn-success dugmeMeni">Započni Danas</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- // uvodni baner -->
+<div class="div1">
+  <div class="container">
+    <div class="row">
+      <!-- // tekst levo -->
+      <div class="col-md-6 heroTekst">
+        <h1>VAŠ PUT DO ZDRAVOG I SREĆNOG ŽIVOTA</h1>
+        <p>Prirodni, balansirani i ukusni obroci kreirani za tvoje telo i energiju.</p>
+        <div class="heroDugmici">
+          <a href="#recepti" class="btn btn-success">Istraži recepte</a>
+          <a href="#planovi" class="btn btn-outline-secondary">Besplatan plan ishrane</a>
+        </div>
+      </div>
+      <!-- // slika desno -->
+      <div class="col-md-6 heroSlika">
+        <img src="./img/proba.jpg" class="img-fluid" alt="Zdrav obrok">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- // prva sekcija kartica sa karuselom -->
+<div class="container sekcijaKartice" id="recepti">
+  <h2 class="naslovSekcije">NASE PREPORUKE OD SRCA</h2>
+  <br>
+
+  <!-- // karusel iz bootstrapa, po 3 kartice -->
+  <div id="karuselPreporuke" class="carousel slide">
+    <div class="carousel-inner">
+
+      <!-- // prvi slajd mora imati active -->
+      <div class="carousel-item active">
+        <div class="row">
+          
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Salata">
+              <div class="karticaTelo">
+                <h5>Salata</h5>
+                <p>Sveže povrće sa laganim dresingom za svaki dan.</p>
+                <!-- // otvara modal sa id salata -->
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#salata">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Smuti">
+              <div class="karticaTelo">
+                <h5>Smuti</h5>
+                <p>Osvežavajući napitak pun vitamina i energije.</p>
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#smuti">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Zdrava činija">
+              <div class="karticaTelo">
+                <h5>Proteinski obrok</h5>
+                <p>Hranljiv izbor za snagu i sitost tokom dana.</p>
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#protein">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- // drugi slajd -->
+      <div class="carousel-item">
+        <div class="row">
+
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Ovsena kaša">
+              <div class="karticaTelo">
+                <h5>Ovsena kaša</h5>
+                <p>Topao i zdrav početak jutra sa šumskim voćem.</p>
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#kasa">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Grilovano povrće">
+              <div class="karticaTelo">
+                <h5>Grilovano povrće</h5>
+                <p>Lagan i ukusan ručak bogat vlaknima.</p>
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#povrce">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Čia puding">
+              <div class="karticaTelo">
+                <h5>Čia puding</h5>
+                <p>Brza i zdrava užina bez dodatog šećera.</p>
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#cia">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- // strelice za listanje prvog karusela -->
+    <button class="carousel-control-prev strelicaLevo" type="button" data-bs-target="#karuselPreporuke" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next strelicaDesno" type="button" data-bs-target="#karuselPreporuke" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+</div>
+
+<br>
+<br>
+<br>
+
+<!-- // druga sekcija kartica sa karuselom -->
+<div class="container sekcijaKartice">
+  <h2 class="naslovSekcije">NASI NAJPOPULARNIJI RECEPTI</h2>
+  <br>
+
+  <!-- // drugi karusel ima svoj id -->
+  <div id="karuselPopularni" class="carousel slide">
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <div class="row">
+          
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Avokado tost">
+              <div class="karticaTelo">
+                <h5>Avokado tost</h5>
+                <p>Omiljeni zdrav doručak koji se brzo sprema.</p>
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#avokado">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Zdravi kolač">
+              <div class="karticaTelo">
+                <h5>Zdravi desert</h5>
+                <p>Sladak zalogaj sa prirodnim sastojcima.</p>
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#desert">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Voćni smuti">
+              <div class="karticaTelo">
+                <h5>Voćni smuti</h5>
+                <p>Lagano i ukusno osveženje u svako doba.</p>
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#vocniSmuti">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="row">
+
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Potaž od bundeve">
+              <div class="karticaTelo">
+                <h5>Potaž od bundeve</h5>
+                <p>Kremasta i lagana čorba puna vitamina.</p>
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#potaz">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Kinoa salata">
+              <div class="karticaTelo">
+                <h5>Kinoa salata</h5>
+                <p>Bogat izvor biljnih proteina za energiju.</p>
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#kinoa">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="kartica">
+              <img src="./img/proba.jpg" class="karticaSlika" alt="Energetske kuglice">
+              <div class="karticaTelo">
+                <h5>Energetske kuglice</h5>
+                <p>Zdravi zalogaji od urmi, ovsa i kakaa.</p>
+                <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#kuglice">
+                  Pogledaj recept
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <button class="carousel-control-prev strelicaLevo" type="button" data-bs-target="#karuselPopularni" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next strelicaDesno" type="button" data-bs-target="#karuselPopularni" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+</div>
+
+<br>
+<br>
+<br>
+
+<!-- // blog sekcija -->
+<div class="container blogSekcija" id="blog">
+
+  <div class="text-center blogZaglavlje">
+    <h2>BLOG &amp; SAVETI NUTRICIONISTA</h2>
+    <p>Naučno utemeljeni saveti, praktični vodiči i istine o zdravoj ishrani</p>
+  </div>
+
+  <br>
+
+  <!-- // istaknuti clanak -->
+  <div class="istaknutiClanak">
+    <div class="row align-items-center">
+      <div class="col-md-5">
+        <img src="./img/proba.jpg" class="img-fluid istaknutaSlika" alt="Zablude o ugljenim hidratima">
+      </div>
+      <div class="col-md-7 istaknutiTekst">
+        <span class="oznakaKategorije">ISTAKNUTO • MITOVI O ISHRANI • 5 MIN ČITANJA</span>
+        <h3>7 najčešćih zabluda o ugljenim hidratima u koje i dalje verujemo</h3>
+        <p>Da li ugljeni hidrati zaista goje, kada ih treba jesti i kako prepoznati dobre od loših? Nutricionista razbija najpopularnije mitove.</p>
+        <div class="autorRed">
+          <small>Ana Petrović, dipl. nutricionista • 12. maj</small>
+        </div>
+        <button type="button" class="btn btn-success dugmeClanak" data-bs-toggle="modal" data-bs-target="#clanak1">
+          Pročitaj ceo tekst →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- // prvi red kartica na blogu -->
+  <div class="row">
+
+    <div class="col-md-4">
+      <div class="kartica">
+        <img src="./img/proba.jpg" class="karticaSlika" alt="Hidratacija i metabolizam">
+        <div class="karticaTelo">
+          <span class="oznakaKategorije">ZDRAVE NAVIKE • 4 MIN</span>
+          <h5>Kako pravilna hidratacija ubrzava metabolizam i vraća energiju</h5>
+          <p>Dovoljan unos vode tokom dana pomaže koncentraciji, varenju i prirodnom nivou energije.</p>
+          <div class="autorRed">
+            <small>Maja Kostić</small>
+          </div>
+          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak2">
+            Pročitaj više
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="kartica">
+        <img src="./img/proba.jpg" class="karticaSlika" alt="Značaj doručka">
+        <div class="karticaTelo">
+          <span class="oznakaKategorije">ZDRAVI RECEPTI • 5 MIN</span>
+          <h5>Zašto je doručak ključan za stabilan nivo šećera tokom dana</h5>
+          <p>Balansiran prvi obrok smanjuje nagle skokove apetita i drži fokus stabilnim.</p>
+          <div class="autorRed">
+            <small>Stefan Ilić</small>
+          </div>
+          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak3">
+            Pročitaj više
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="kartica">
+        <img src="./img/proba.jpg" class="karticaSlika" alt="Čitanje deklaracija">
+        <div class="karticaTelo">
+          <span class="oznakaKategorije">ZDRAVE NAVIKE • 5 MIN</span>
+          <h5>Kako čitati deklaracije u supermarketu: Vodič za početnike</h5>
+          <p>Nauči kako da brzo proveriš sastav, šećere i vlakna na pakovanju proizvoda.</p>
+          <div class="autorRed">
+            <small>Ana Petrović</small>
+          </div>
+          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak4">
+            Pročitaj više
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- // drugi red kartica na blogu -->
+  <div class="row">
+
+    <div class="col-md-4">
+      <div class="kartica">
+        <img src="./img/proba.jpg" class="karticaSlika" alt="Zdrave masti">
+        <div class="karticaTelo">
+          <span class="oznakaKategorije">VITAMINI &amp; SUPLEMENTI • 7 MIN</span>
+          <h5>Zdrave masti: Koje ulje i namirnice birati za kuvanje?</h5>
+          <p>Pregled najkorisnijih izvora zdravih masti za svakodnevnu pripremu obroka.</p>
+          <div class="autorRed">
+            <small>Dr Marko Jovanović</small>
+          </div>
+          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak5">
+            Pročitaj više
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="kartica">
+        <img src="./img/proba.jpg" class="karticaSlika" alt="Meal prep">
+        <div class="karticaTelo">
+          <span class="oznakaKategorije">ISHRANA ZA SPORTISTE • 5 MIN</span>
+          <h5>Vodič za meal prep: Kako pripremiti obroke za celu radnu nedelju</h5>
+          <p>Jednostavan plan pripreme obroka unapred koji štedi vreme i novac.</p>
+          <div class="autorRed">
+            <small>Maja Kostić</small>
+          </div>
+          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak6">
+            Pročitaj više
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="kartica">
+        <img src="./img/proba.jpg" class="karticaSlika" alt="Zdrave užine">
+        <div class="karticaTelo">
+          <span class="oznakaKategorije">MRŠAVLJENJE • 4 MIN</span>
+          <h5>Zdrave užine koje sprečavaju napade gladi u popodnevnim satima</h5>
+          <p>Pametne kombinacije proteina i vlakana kada te uhvati glad posle podne.</p>
+          <div class="autorRed">
+            <small>Stefan Ilić</small>
+          </div>
+          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak7">
+            Pročitaj više
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- // treci red kartica na blogu -->
+  <div class="row">
+
+    <div class="col-md-4">
+      <div class="kartica">
+        <img src="./img/proba.jpg" class="karticaSlika" alt="Mitovi o večeranju">
+        <div class="karticaTelo">
+          <span class="oznakaKategorije">MITOVI O ISHRANI • 4 MIN</span>
+          <h5>Da li obrok posle 19 časova zaista usporava mršavljenje?</h5>
+          <p>Šta zaista utiče na telesnu težinu — sat na zidu ili ukupni dnevni balans.</p>
+          <div class="autorRed">
+            <small>Ana Petrović</small>
+          </div>
+          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak8">
+            Pročitaj više
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="kartica">
+        <img src="./img/proba.jpg" class="karticaSlika" alt="Obrok posle treninga">
+        <div class="karticaTelo">
+          <span class="oznakaKategorije">ISHRANA ZA SPORTISTE • 6 MIN</span>
+          <h5>Šta jesti pre i posle treninga za bolji oporavak mišića</h5>
+          <p>Praktični predlozi obroka koji pomažu energiji tokom vežbanja i oporavku.</p>
+          <div class="autorRed">
+            <small>Dr Marko Jovanović</small>
+          </div>
+          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak9">
+            Pročitaj više
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="kartica">
+        <img src="./img/proba.jpg" class="karticaSlika" alt="Brze zdrave večere">
+        <div class="karticaTelo">
+          <span class="oznakaKategorije">ZDRAVI RECEPTI • 5 MIN</span>
+          <h5>5 brzih i laganih večera koje se spremaju za manje od 15 minuta</h5>
+          <p>Ideje za večeru kada nemaš puno vremena, a želiš nešto sveže i hranljivo.</p>
+          <div class="autorRed">
+            <small>Maja Kostić</small>
+          </div>
+          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak10">
+            Pročitaj više
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<br>
+<br>
+
+<!-- // modali za blog clanke -->
+<div class="modal fade" id="clanak1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">7 najčešćih zabluda o ugljenim hidratima u koje i dalje verujemo</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Zablude o ugljenim hidratima">
+        <p><strong>MITOVI O ISHRANI</strong> • Ana Petrović, dipl. nutricionista • 12. maj</p>
+        <p>Ugljeni hidrati su glavni izvor energije za mozak i mišiće. Problem ne nastaje zbog samih ugljenih hidrata, već zbog preteranog unosa rafinisanih šećera i belog brašna bez vlakana.</p>
+        <p>Kada biraš integralne žitarice, ovas, mahunarke, voće i povrće, dobijaš stabilnu energiju, bolju sitost i vlakna koja podržavaju varenje.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="clanak2">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Kako pravilna hidratacija ubrzava metabolizam i vraća energiju</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Hidratacija">
+        <p>Čak i blaga dehidratacija može izazvati osećaj umora, glavobolju i pad koncentracije. Najlakša navika je da čaša vode stoji na stolu i da piješ ravnomerno tokom celog dana, a ne samo kad osetiš jaku žeđ.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="clanak3">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Zašto je doručak ključan za stabilan nivo šećera tokom dana</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Doručak">
+        <p>Doručak koji spaja proteine, zdrave masti i vlakna (na primer ovsenu kašu sa voćem i semenkama ili jaja uz povrće i integralni hleb) pomaže da duže budeš sita i izbegneš naglu želju za slatkišima prepodne.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="clanak4">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Kako čitati deklaracije u supermarketu: Vodič za početnike</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Deklaracije">
+        <p>Sastojci na deklaraciji uvek su poređani od onog kojeg ima najviše do onog kojeg ima najmanje. Ako su šećeri ili rafinisana biljna ulja na samom početku liste, proizvod je bolje svesti na povremeni izbor.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="clanak5">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Zdrave masti: Koje ulje i namirnice birati za kuvanje?</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Zdrave masti">
+        <p>Ekstra devičansko maslinovo ulje, avokado, orašasti plodovi, semenke i masnija riba odličan su izvor nezasićenih masti. Pošto su masti kalorične, dovoljno je da ih koristiš u umerenim količinama.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="clanak6">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Vodič za meal prep: Kako pripremiti obroke za celu radnu nedelju</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Meal prep">
+        <p>Odvoji sat ili dva vikendom da skuvaš osnovu (pirinač, kinou ili piletinu) i opereš povrće. Tako tokom radnih dana samo sklapaš obrok za nekoliko minuta bez stresa.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="clanak7">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Zdrave užine koje sprečavaju napade gladi u popodnevnim satima</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Zdrave užine">
+        <p>Za popodnevnu užinu najbolja kombinacija je nešto što drži sitost: šaka badema i jabuka, grčki jogurt sa bobičastim voćem ili čia puding.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="clanak8">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Da li obrok posle 19 časova zaista usporava mršavljenje?</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Večera">
+        <p>Same kalorije ne menjaju vrednost samo zato što je prošlo 19 časova. Važniji je ukupan dnevni unos i to da večera bude lagana i laka za varenje kako bi bolje spavala.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="clanak9">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Šta jesti pre i posle treninga za bolji oporavak mišića</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Ishrana i trening">
+        <p>Pre treninga prijaju lakše svarljivi ugljeni hidrati (poput banane ili ovsa), a posle treninga kombinacija proteina i ugljenih hidrata pomaže oporavak mišića.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="clanak10">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">5 brzih i laganih večera koje se spremaju za manje od 15 minuta</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Brze večere">
+        <p>Tunjevina ili kuvana jaja uz veliku mešanu salatu, omlet sa povrćem, avokado tost ili potaž od bundeve su brzi obroci koji ne opterećuju pred spavanje.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- // modali za recepte -->
+<div class="modal fade" id="salata">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Zdrava vitaminska salata</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Salata">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>1 svež krastavac i 2 paradajza</li>
+          <li>Šaka rukole ili zelene salate</li>
+          <li>Maslinovo ulje, limunov sok i prstohvat soli</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Iseckajte sveže povrće na kockice, dodajte rukolu i prelijte mešavinom maslinovog ulja i limuna. Sve lagano promešajte i poslužite odmah.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="smuti">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Zeleni energetski smuti</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Smuti">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>1 zrela banana</li>
+          <li>Šaka svežeg spanaća</li>
+          <li>200 ml bademovog ili običnog mleka i kašičica meda</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Sve sastojke stavite u blender i mutite oko 40 sekundi dok ne dobijete kremast i gladak napitak.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="protein">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Proteinski obrok</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Proteinski obrok">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>150 g grilovanog pilećeg filea</li>
+          <li>100 g kuvanog integralnog pirinča</li>
+          <li>Brokoli na pari i kašika maslinovog ulja</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Ispecite začinjeni pileći file na gril tiganju, poslužite uz kuvani pirinač i kratko obareni brokoli.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="kasa">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Ovsena kaša sa šumskim voćem</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Ovsena kaša">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>5 kašika ovsenih pahuljica</li>
+          <li>200 ml mleka ili vode</li>
+          <li>Šaka malina i borovnica, malo cimeta</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Kuvajte ovsene pahuljice u mleku 5 minuta dok ne omekšaju, zatim prebacite u činiju i ukrasite svežim voćem i cimetom.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="povrce">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Grilovano povrće</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Grilovano povrće">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>1 tikvica i 1 crvena paprika</li>
+          <li>100 g šampinjona</li>
+          <li>Maslinovo ulje, origano i beli luk u prahu</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Isecite povrće na kolutove, premažite uljem i začinima i pecite na zagrejanom gril tiganju po 3 minuta sa svake strane.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="cia">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Čia puding</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Čia puding">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>3 kašike čia semenki</li>
+          <li>200 ml kokosovog ili bademovog mleka</li>
+          <li>Kašičica meda i sveže jagode</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Pomešajte čia semenke, mleko i med u teglici i ostavite u frižideru najmanje 2 sata da nabubri. Na vrh dodajte seckane jagode.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="avokado">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Avokado tost</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Avokado tost">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>2 kriške integralnog hleba</li>
+          <li>1 zreo avokado</li>
+          <li>Nekoliko kapi limuna, so, biber i čeri paradajz</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Tostirajte hleb, izgnječite avokado viljuškom sa limunovim sokom i solju, namažite preko tosta i dodajte prepolovljeni čeri paradajz.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="desert">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Zdravi čokoladni desert</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Zdravi desert">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>2 zrele banane</li>
+          <li>2 kašike čistog kakaa</li>
+          <li>2 kašike kikiriki putera</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Izblendajte sve sastojke dok ne dobijete glatku čokoladnu kremu, sipajte u čaše i ohladite 30 minuta u frižideru.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="vocniSmuti">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Voćni smuti</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Voćni smuti">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>1 šolja jagoda i malina</li>
+          <li>1 manja banana</li>
+          <li>150 ml grčkog jogurta i malo vode</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Stavite svo voće i grčki jogurt u blender, dodajte malo vode po želji i mutite dok ne postane penasto.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="potaz">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Kremasti potaž od bundeve</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Potaž od bundeve">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>400 g očišćene bundeve</li>
+          <li>1 šargarepa i 1 manji krompir</li>
+          <li>So, biber, maslinovo ulje i semenke bundeve</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Skuvajte povrće u vodi oko 20 minuta dok ne omekša, izmiksajte štapnim mikserom i pospite pečenim semenkama bundeve.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="kinoa">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Kinoa salata</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Kinoa salata">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>100 g kuvane kinoe</li>
+          <li>1 krastavac, 1 paprika i svež peršun</li>
+          <li>Maslinovo ulje i sok od pola limuna</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Ohlađenu kuvanu kinou pomešajte sa sitno seckanim povrćem i peršunom, pa začinite maslinovim uljem i limunom.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="kuglice">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Energetske kuglice</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Energetske kuglice">
+        <h6>Sastojci:</h6>
+        <ul>
+          <li>150 g svežih urmi bez koštica</li>
+          <li>100 g ovsenih pahuljica</li>
+          <li>2 kašike kakaa i malo kokosovog brašna</li>
+        </ul>
+        <h6>Priprema:</h6>
+        <p>Sameljite urme i ovas u secku sa kakaom, oblikujte rukama male kuglice i uvaljajte ih u kokosovo brašno.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- // bootstrap js -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
