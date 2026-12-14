@@ -5,38 +5,42 @@
   <title>ZELENI ZALOGAJ</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- // bootstrap 5 css -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- // moj css -->
   <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-<!-- // navigacioni meni -->
-<nav class="navbar navbar-expand-lg">
+<!-- gornji meni, uradjen po bootstrap navbar primeru -->
+<nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom">
   <div class="container">
     <a class="navbar-brand" href="#">ZELENI ZALOGAJ</a>
-    
-    <!-- // dugme za meni na telefonu -->
+
+    <!-- dugme za mobilni meni (bootstrap collapse) -->
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#meni">
       <span class="navbar-toggler-icon"></span>
     </button>
-    
+
     <div class="collapse navbar-collapse" id="meni">
-      <ul class="navbar-nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
         <li class="nav-item">
-          <!-- // aktivna stavka u meniju -->
           <a class="nav-link active" href="#">Početna</a>
         </li>
+
+        <!-- padajuci meni za recepte (bootstrap dropdown) -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#recepti" data-bs-toggle="dropdown">Recepti</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#recepti">Naše preporuke</a></li>
+            <li><a class="dropdown-item" href="#najpopularniji">Najpopularniji recepti</a></li>
+          </ul>
+        </li>
+
         <li class="nav-item">
-          <a class="nav-link" href="#recepti">Recepti</a>
+          <a class="nav-link" href="#blog">Blog</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#planovi">Planovi Ishrane</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#blog">Blog</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#onama">O Nama</a>
@@ -44,20 +48,23 @@
         <li class="nav-item">
           <a class="nav-link" href="#kontakt">Kontakt</a>
         </li>
-        <li class="nav-item">
-          <button type="button" class="btn btn-success dugmeMeni">Započni Danas</button>
+
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+          <button type="button" class="btn btn-success dugmeMeni" data-bs-toggle="modal" data-bs-target="#modalZapocni">
+            Započni Danas
+          </button>
         </li>
       </ul>
     </div>
   </div>
 </nav>
 
-<!-- // uvodni baner -->
+<!-- prvi deo ispod menija, raspored u dve kolone preko bootstrap grida -->
 <div class="div1">
   <div class="container">
-    <div class="row">
-      <!-- // tekst levo -->
+    <div class="row align-items-center">
       <div class="col-md-6 heroTekst">
+        <span class="badge bg-success mb-2">ZDRAVA ISHRANA • BALANS • ENERGIJA</span>
         <h1>VAŠ PUT DO ZDRAVOG I SREĆNOG ŽIVOTA</h1>
         <p>Prirodni, balansirani i ukusni obroci kreirani za tvoje telo i energiju.</p>
         <div class="heroDugmici">
@@ -65,34 +72,38 @@
           <a href="#planovi" class="btn btn-outline-secondary">Besplatan plan ishrane</a>
         </div>
       </div>
-      <!-- // slika desno -->
+
       <div class="col-md-6 heroSlika">
-        <img src="./img/proba.jpg" class="img-fluid" alt="Zdrav obrok">
+        <img src="./img/proba.jpg" class="img-fluid rounded-3" alt="Zdrav obrok">
       </div>
     </div>
   </div>
 </div>
 
-<!-- // prva sekcija kartica sa karuselom -->
+<!-- slajder sa preporucenim receptima (bootstrap carousel) -->
 <div class="container sekcijaKartice" id="recepti">
   <h2 class="naslovSekcije">NASE PREPORUKE OD SRCA</h2>
   <br>
 
-  <!-- // karusel iz bootstrapa, po 3 kartice -->
   <div id="karuselPreporuke" class="carousel slide">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#karuselPreporuke" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#karuselPreporuke" data-bs-slide-to="1"></button>
+    </div>
+
     <div class="carousel-inner">
 
-      <!-- // prvi slajd mora imati active -->
+      <!-- prvi slajd -->
       <div class="carousel-item active">
         <div class="row">
-          
+
           <div class="col-md-4">
             <div class="kartica">
               <img src="./img/proba.jpg" class="karticaSlika" alt="Salata">
               <div class="karticaTelo">
-                <h5>Salata</h5>
+                <h5>Salata <span class="badge bg-success">Lagano</span></h5>
                 <p>Sveže povrće sa laganim dresingom za svaki dan.</p>
-                <!-- // otvara modal sa id salata -->
+                <!-- otvara modal sa receptom za salatu -->
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#salata">
                   Pogledaj recept
                 </button>
@@ -104,7 +115,7 @@
             <div class="kartica">
               <img src="./img/proba.jpg" class="karticaSlika" alt="Smuti">
               <div class="karticaTelo">
-                <h5>Smuti</h5>
+                <h5>Smuti <span class="badge bg-success">Brzo</span></h5>
                 <p>Osvežavajući napitak pun vitamina i energije.</p>
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#smuti">
                   Pogledaj recept
@@ -117,7 +128,7 @@
             <div class="kartica">
               <img src="./img/proba.jpg" class="karticaSlika" alt="Zdrava činija">
               <div class="karticaTelo">
-                <h5>Proteinski obrok</h5>
+                <h5>Proteinski obrok <span class="badge bg-success">Proteini</span></h5>
                 <p>Hranljiv izbor za snagu i sitost tokom dana.</p>
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#protein">
                   Pogledaj recept
@@ -129,15 +140,15 @@
         </div>
       </div>
 
-      <!-- // drugi slajd -->
+      <!-- drugi slajd -->
       <div class="carousel-item">
         <div class="row">
 
           <div class="col-md-4">
             <div class="kartica">
-              <img src="./img/proba.jpg" class="karticaSlika" alt="Ovsena kaša">
+              <img src="./img/ovsena kasa.jpg" class="karticaSlika" alt="Ovsena kaša">
               <div class="karticaTelo">
-                <h5>Ovsena kaša</h5>
+                <h5>Ovsena kaša <span class="badge bg-success">Doručak</span></h5>
                 <p>Topao i zdrav početak jutra sa šumskim voćem.</p>
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#kasa">
                   Pogledaj recept
@@ -148,9 +159,9 @@
 
           <div class="col-md-4">
             <div class="kartica">
-              <img src="./img/proba.jpg" class="karticaSlika" alt="Grilovano povrće">
+              <img src="./img/grilovano povrće.png" class="karticaSlika" alt="Grilovano povrće">
               <div class="karticaTelo">
-                <h5>Grilovano povrće</h5>
+                <h5>Grilovano povrće <span class="badge bg-success">Vlakna</span></h5>
                 <p>Lagan i ukusan ručak bogat vlaknima.</p>
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#povrce">
                   Pogledaj recept
@@ -161,9 +172,9 @@
 
           <div class="col-md-4">
             <div class="kartica">
-              <img src="./img/proba.jpg" class="karticaSlika" alt="Čia puding">
+              <img src="./img/chia puding.webp" class="karticaSlika" alt="Čia puding">
               <div class="karticaTelo">
-                <h5>Čia puding</h5>
+                <h5>Čia puding <span class="badge bg-success">Užina</span></h5>
                 <p>Brza i zdrava užina bez dodatog šećera.</p>
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#cia">
                   Pogledaj recept
@@ -177,7 +188,6 @@
 
     </div>
 
-    <!-- // strelice za listanje prvog karusela -->
     <button class="carousel-control-prev strelicaLevo" type="button" data-bs-target="#karuselPreporuke" data-bs-slide="prev">
       <span class="carousel-control-prev-icon"></span>
     </button>
@@ -192,23 +202,27 @@
 <br>
 <br>
 
-<!-- // druga sekcija kartica sa karuselom -->
-<div class="container sekcijaKartice">
+<!-- slajder sa najpopularnijim receptima -->
+<div class="container sekcijaKartice" id="najpopularniji">
   <h2 class="naslovSekcije">NASI NAJPOPULARNIJI RECEPTI</h2>
   <br>
 
-  <!-- // drugi karusel ima svoj id -->
   <div id="karuselPopularni" class="carousel slide">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#karuselPopularni" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#karuselPopularni" data-bs-slide-to="1"></button>
+    </div>
+
     <div class="carousel-inner">
 
       <div class="carousel-item active">
         <div class="row">
-          
+
           <div class="col-md-4">
             <div class="kartica">
               <img src="./img/proba.jpg" class="karticaSlika" alt="Avokado tost">
               <div class="karticaTelo">
-                <h5>Avokado tost</h5>
+                <h5>Avokado tost <span class="badge bg-success">Top izbor</span></h5>
                 <p>Omiljeni zdrav doručak koji se brzo sprema.</p>
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#avokado">
                   Pogledaj recept
@@ -221,7 +235,7 @@
             <div class="kartica">
               <img src="./img/proba.jpg" class="karticaSlika" alt="Zdravi kolač">
               <div class="karticaTelo">
-                <h5>Zdravi desert</h5>
+                <h5>Zdravi desert <span class="badge bg-success">Bez šećera</span></h5>
                 <p>Sladak zalogaj sa prirodnim sastojcima.</p>
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#desert">
                   Pogledaj recept
@@ -234,7 +248,7 @@
             <div class="kartica">
               <img src="./img/proba.jpg" class="karticaSlika" alt="Voćni smuti">
               <div class="karticaTelo">
-                <h5>Voćni smuti</h5>
+                <h5>Voćni smuti <span class="badge bg-success">Osveženje</span></h5>
                 <p>Lagano i ukusno osveženje u svako doba.</p>
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#vocniSmuti">
                   Pogledaj recept
@@ -253,7 +267,7 @@
             <div class="kartica">
               <img src="./img/proba.jpg" class="karticaSlika" alt="Potaž od bundeve">
               <div class="karticaTelo">
-                <h5>Potaž od bundeve</h5>
+                <h5>Potaž od bundeve <span class="badge bg-success">Vitamini</span></h5>
                 <p>Kremasta i lagana čorba puna vitamina.</p>
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#potaz">
                   Pogledaj recept
@@ -266,7 +280,7 @@
             <div class="kartica">
               <img src="./img/proba.jpg" class="karticaSlika" alt="Kinoa salata">
               <div class="karticaTelo">
-                <h5>Kinoa salata</h5>
+                <h5>Kinoa salata <span class="badge bg-success">Biljni protein</span></h5>
                 <p>Bogat izvor biljnih proteina za energiju.</p>
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#kinoa">
                   Pogledaj recept
@@ -279,7 +293,7 @@
             <div class="kartica">
               <img src="./img/proba.jpg" class="karticaSlika" alt="Energetske kuglice">
               <div class="karticaTelo">
-                <h5>Energetske kuglice</h5>
+                <h5>Energetske kuglice <span class="badge bg-success">Za poneti</span></h5>
                 <p>Zdravi zalogaji od urmi, ovsa i kakaa.</p>
                 <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#kuglice">
                   Pogledaj recept
@@ -307,7 +321,7 @@
 <br>
 <br>
 
-<!-- // blog sekcija -->
+<!-- blog sekcija sa glavnim tekstom i karticama; sazetak se otvara preko bootstrap collapse -->
 <div class="container blogSekcija" id="blog">
 
   <div class="text-center blogZaglavlje">
@@ -317,7 +331,6 @@
 
   <br>
 
-  <!-- // istaknuti clanak -->
   <div class="istaknutiClanak">
     <div class="row align-items-center">
       <div class="col-md-5">
@@ -330,14 +343,23 @@
         <div class="autorRed">
           <small>Ana Petrović, dipl. nutricionista • 12. maj</small>
         </div>
-        <button type="button" class="btn btn-success dugmeClanak" data-bs-toggle="modal" data-bs-target="#clanak1">
-          Pročitaj ceo tekst →
-        </button>
+        <div class="mt-3 d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-success dugmeClanak" data-bs-toggle="modal" data-bs-target="#clanak1">
+            Pročitaj ceo tekst →
+          </button>
+          <button type="button" class="btn btn-outline-success" data-bs-toggle="collapse" data-bs-target="#sazetak1">
+            Kratak sažetak
+          </button>
+        </div>
+        <div class="collapse mt-3" id="sazetak1">
+          <div class="card card-body bg-light">
+            <strong>Poenta teksta:</strong> Ugljeni hidrati daju ~4 kcal po gramu i čuvaju se kao glikogen u mišićima i jetri, dok telesna mast raste prvenstveno zbog ukupnog kalorijskog viška. Rafinisani šećeri i proizvodi sa malo vlakana izazivaju brže skokove i padove glukoze, dok integralne žitarice, mahunarke, povrće i voće obezbeđuju vlakna, vitamine i stabilnu energiju.
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- // prvi red kartica na blogu -->
   <div class="row">
 
     <div class="col-md-4">
@@ -350,9 +372,19 @@
           <div class="autorRed">
             <small>Maja Kostić</small>
           </div>
-          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak2">
-            Pročitaj više
-          </button>
+          <div class="mt-3 d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#clanak2">
+              Pročitaj više
+            </button>
+            <button type="button" class="btn btn-outline-success btn-sm" data-bs-toggle="collapse" data-bs-target="#sazetak2">
+              Kratak sažetak
+            </button>
+          </div>
+          <div class="collapse mt-2" id="sazetak2">
+            <div class="card card-body bg-light small">
+              <strong>Poenta:</strong> Već gubitak od oko 1–2% telesne mase kroz vodu može oslabiti pažnju, fizičku izdržljivost i termoregulaciju. Ravnomeran unos vode, čajeva i namirnica bogatih vodom pomaže varenju i smanjuje zamenu žeđi za glađu.
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -367,9 +399,19 @@
           <div class="autorRed">
             <small>Stefan Ilić</small>
           </div>
-          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak3">
-            Pročitaj više
-          </button>
+          <div class="mt-3 d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#clanak3">
+              Pročitaj više
+            </button>
+            <button type="button" class="btn btn-outline-success btn-sm" data-bs-toggle="collapse" data-bs-target="#sazetak3">
+              Kratak sažetak
+            </button>
+          </div>
+          <div class="collapse mt-2" id="sazetak3">
+            <div class="card card-body bg-light small">
+              <strong>Poenta:</strong> Posle noćnog posta glikogen u jetri je niži. Doručak sa 15–25 g proteina, vlaknima (npr. ovas, voće, integralni hleb) i malo zdravih masti usporava pražnjenje želuca i ublažava nagle skokove šećera i apetita.
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -384,16 +426,25 @@
           <div class="autorRed">
             <small>Ana Petrović</small>
           </div>
-          <button type="button" class="btn btn-success dugmeKartica mt-3" data-bs-toggle="modal" data-bs-target="#clanak4">
-            Pročitaj više
-          </button>
+          <div class="mt-3 d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#clanak4">
+              Pročitaj više
+            </button>
+            <button type="button" class="btn btn-outline-success btn-sm" data-bs-toggle="collapse" data-bs-target="#sazetak4">
+              Kratak sažetak
+            </button>
+          </div>
+          <div class="collapse mt-2" id="sazetak4">
+            <div class="card card-body bg-light small">
+              <strong>Poenta:</strong> Sastojci idu od najvećeg ka najmanjem udelu, a nutritivne vrednosti se uvek porede na 100 g/ml. Obrati pažnju na dodate šećere, natrijum i vlakna (koristan orijentir je često oko 5 g ili više vlakana na 100 g kod žitarica i pekarskih proizvoda).
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
   </div>
 
-  <!-- // drugi red kartica na blogu -->
   <div class="row">
 
     <div class="col-md-4">
@@ -449,7 +500,6 @@
 
   </div>
 
-  <!-- // treci red kartica na blogu -->
   <div class="row">
 
     <div class="col-md-4">
@@ -510,7 +560,701 @@
 <br>
 <br>
 
-<!-- // modali za blog clanke -->
+<!-- planovi ishrane sa bootstrap tabovima i karuselom -->
+<div class="container sekcijaKartice" id="planovi">
+  <h2 class="naslovSekcije">ZAVIRI U NAŠE PLANOVE ISHRANE</h2>
+  <p>Detaljniji pregledi obroka sa okvirnim vrednostima proteina, masti, ugljenih hidrata i vlakana po obroku.</p>
+
+  <ul class="nav nav-tabs justify-content-center mb-4">
+    <li class="nav-item">
+      <button class="nav-link active" type="button" data-bs-toggle="tab" data-bs-target="#tabSviPlanovi">
+        Svi planovi (Karusel)
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#tabCiljeviMase">
+        Ciljevi telesne mase
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#tabTreningEnergija">
+        Trening i energija
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#tabZivotniStil">
+        Životni stil i navike
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+
+    <div class="tab-pane fade show active" id="tabSviPlanovi">
+      <div id="karuselPlanovi" class="carousel slide">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#karuselPlanovi" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#karuselPlanovi" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#karuselPlanovi" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <div class="row">
+
+              <div class="col-md-4">
+                <div class="kartica">
+                  <img src="./img/proba.jpg" class="karticaSlika" alt="Start plan ishrane">
+                  <div class="karticaTelo">
+                    <span class="oznakaKategorije">POČETNI NIVO • 3 OBROKA + UŽINA</span>
+                    <h5>Start plan</h5>
+                    <p>Doručak (ovsena kaša): ~14 g P, 9 g M, 45 g UH, 7 g VL. Ručak (piletina, pirinač, brokoli): ~38 g P, 11 g M, 42 g UH, 6 g VL. Užina (bademi i jabuka): ~6 g P, 14 g M, 20 g UH, 5 g VL. Večera (salata sa tunjevinom): ~26 g P, 12 g M, 10 g UH, 4 g VL.</p>
+                    <small class="d-block mb-1">Dnevni okvir: ~84 g P • ~46 g M • ~117 g UH • ~22 g VL</small>
+                    <!-- bootstrap progress bar -->
+                    <div class="progress mb-3" style="height: 10px;">
+                      <div class="progress-bar bg-success" style="width: 34%;"></div>
+                      <div class="progress-bar bg-warning" style="width: 48%;"></div>
+                      <div class="progress-bar bg-info" style="width: 18%;"></div>
+                    </div>
+                    <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planStart">
+                      Detaljan pregled plana
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="kartica">
+                  <img src="./img/proba.jpg" class="karticaSlika" alt="Balans i energija plan">
+                  <div class="karticaTelo">
+                    <span class="oznakaKategorije">NAJPOPULARNIJE • STABILNA ENERGIJA</span>
+                    <h5>Balans i energija</h5>
+                    <p>Doručak (avokado tost i jaje): ~16 g P, 18 g M, 32 g UH, 8 g VL. Ručak (kinoa salata sa povrćem): ~19 g P, 13 g M, 48 g UH, 7 g VL. Užina (zeleni smuti): ~10 g P, 6 g M, 28 g UH, 5 g VL. Večera (omlet sa spanaćem): ~22 g P, 15 g M, 6 g UH, 3 g VL.</p>
+                    <small class="d-block mb-1">Dnevni okvir: ~67 g P • ~52 g M • ~114 g UH • ~23 g VL</small>
+                    <div class="progress mb-3" style="height: 10px;">
+                      <div class="progress-bar bg-success" style="width: 29%;"></div>
+                      <div class="progress-bar bg-warning" style="width: 49%;"></div>
+                      <div class="progress-bar bg-info" style="width: 22%;"></div>
+                    </div>
+                    <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planBalans">
+                      Detaljan pregled plana
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="kartica">
+                  <img src="./img/proba.jpg" class="karticaSlika" alt="Sport i aktivnost plan">
+                  <div class="karticaTelo">
+                    <span class="oznakaKategorije">ZA AKTIVNE • VIŠE PROTEINA</span>
+                    <h5>Sport i aktivnost</h5>
+                    <p>Pre treninga (banana i ovas): ~10 g P, 6 g M, 52 g UH, 6 g VL. Posle treninga (piletina, integralni pirinač, brokoli): ~42 g P, 12 g M, 50 g UH, 7 g VL. Užina (čia puding i grčki jogurt): ~18 g P, 13 g M, 18 g UH, 8 g VL. Večera (riba i blitva): ~32 g P, 14 g M, 16 g UH, 5 g VL.</p>
+                    <small class="d-block mb-1">Dnevni okvir: ~102 g P • ~45 g M • ~136 g UH • ~26 g VL</small>
+                    <div class="progress mb-3" style="height: 10px;">
+                      <div class="progress-bar bg-success" style="width: 36%;"></div>
+                      <div class="progress-bar bg-warning" style="width: 48%;"></div>
+                      <div class="progress-bar bg-info" style="width: 16%;"></div>
+                    </div>
+                    <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planSport">
+                      Detaljan pregled plana
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="row">
+
+              <div class="col-md-4">
+                <div class="kartica">
+                  <img src="./img/proba.jpg" class="karticaSlika" alt="Kalorijski deficit plan">
+                  <div class="karticaTelo">
+                    <span class="oznakaKategorije">CILJ • KALORIJSKI DEFICIT</span>
+                    <h5>Kalorijski deficit</h5>
+                    <p>Doručak (grčki jogurt, bobičasto voće, čia): ~16 g P, 7 g M, 24 g UH, 6 g VL. Ručak (piletina, tikvice i zelena salata): ~35 g P, 9 g M, 18 g UH, 5 g VL. Užina (jabuka i 10 g badema): ~3 g P, 7 g M, 17 g UH, 4 g VL. Večera (potaž od bundeve i tunjevina): ~25 g P, 8 g M, 16 g UH, 5 g VL.</p>
+                    <small class="d-block mb-1">Dnevni okvir: ~79 g P • ~31 g M • ~75 g UH • ~20 g VL</small>
+                    <div class="progress mb-3" style="height: 10px;">
+                      <div class="progress-bar bg-success" style="width: 43%;"></div>
+                      <div class="progress-bar bg-warning" style="width: 40%;"></div>
+                      <div class="progress-bar bg-info" style="width: 17%;"></div>
+                    </div>
+                    <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planDeficit">
+                      Detaljan pregled plana
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="kartica">
+                  <img src="./img/proba.jpg" class="karticaSlika" alt="Kalorijski suficit plan">
+                  <div class="karticaTelo">
+                    <span class="oznakaKategorije">CILJ • KALORIJSKI SUFICIT</span>
+                    <h5>Kalorijski suficit</h5>
+                    <p>Doručak (ovsena kaša, banana, puter od kikirikija): ~20 g P, 19 g M, 64 g UH, 9 g VL. Ručak (integralni pirinač, piletina, avokado): ~44 g P, 20 g M, 62 g UH, 8 g VL. Užina (smuti sa mlekom, bananom i ovsem): ~18 g P, 11 g M, 55 g UH, 7 g VL. Večera (kinoa, jaja i povrće): ~28 g P, 16 g M, 44 g UH, 6 g VL.</p>
+                    <small class="d-block mb-1">Dnevni okvir: ~110 g P • ~66 g M • ~225 g UH • ~30 g VL</small>
+                    <div class="progress mb-3" style="height: 10px;">
+                      <div class="progress-bar bg-success" style="width: 27%;"></div>
+                      <div class="progress-bar bg-warning" style="width: 56%;"></div>
+                      <div class="progress-bar bg-info" style="width: 17%;"></div>
+                    </div>
+                    <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planSuficit">
+                      Detaljan pregled plana
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="kartica">
+                  <img src="./img/proba.jpg" class="karticaSlika" alt="Detoks plan ishrane">
+                  <div class="karticaTelo">
+                    <span class="oznakaKategorije">LAGANI DAN • HIDRATACIJA I VLAKNA</span>
+                    <h5>Detoks dan</h5>
+                    <p>Doručak (zeleni energetski smuti sa spanaćem): ~9 g P, 6 g M, 29 g UH, 6 g VL. Ručak (kinoa salata sa krastavcem i limunom): ~16 g P, 11 g M, 42 g UH, 7 g VL. Užina (čia puding sa jagodama): ~7 g P, 10 g M, 18 g UH, 8 g VL. Večera (kremasti potaž od bundeve): ~7 g P, 8 g M, 24 g UH, 6 g VL.</p>
+                    <small class="d-block mb-1">Dnevni okvir: ~39 g P • ~35 g M • ~113 g UH • ~27 g VL</small>
+                    <div class="progress mb-3" style="height: 10px;">
+                      <div class="progress-bar bg-success" style="width: 21%;"></div>
+                      <div class="progress-bar bg-warning" style="width: 60%;"></div>
+                      <div class="progress-bar bg-info" style="width: 19%;"></div>
+                    </div>
+                    <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planDetoks">
+                      Detaljan pregled plana
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+
+              <div class="col-md-6">
+                <div class="kartica">
+                  <img src="./img/proba.jpg" class="karticaSlika" alt="Mediteranski plan ishrane">
+                  <div class="karticaTelo">
+                    <span class="oznakaKategorije">NAVIKA • MASLINOVO ULJE, RIBA I VLAKNA</span>
+                    <h5>Mediteranski plan</h5>
+                    <p>Doručak (integralni tost, avokado i čeri paradajz): ~10 g P, 17 g M, 33 g UH, 8 g VL. Ručak (pečena riba, kuvani krompir i blitva): ~32 g P, 14 g M, 38 g UH, 6 g VL. Užina (grčki jogurt i šaka oraha): ~17 g P, 16 g M, 12 g UH, 3 g VL. Večera (kinoa salata sa povrćem i limunom): ~18 g P, 13 g M, 46 g UH, 7 g VL.</p>
+                    <small class="d-block mb-1">Dnevni okvir: ~77 g P • ~60 g M • ~129 g UH • ~24 g VL</small>
+                    <div class="progress mb-3" style="height: 10px;">
+                      <div class="progress-bar bg-success" style="width: 28%;"></div>
+                      <div class="progress-bar bg-warning" style="width: 47%;"></div>
+                      <div class="progress-bar bg-info" style="width: 25%;"></div>
+                    </div>
+                    <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planMediteranski">
+                      Detaljan pregled plana
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="kartica">
+                  <img src="./img/proba.jpg" class="karticaSlika" alt="Brzi radni dan plan ishrane">
+                  <div class="karticaTelo">
+                    <span class="oznakaKategorije">PRAKTIČNO • OBROCI DO 15 MINUTA</span>
+                    <h5>Brzi radni dan</h5>
+                    <p>Doručak (brzi voćni smuti sa grčkim jogurtom): ~15 g P, 6 g M, 34 g UH, 5 g VL. Ručak (unapred spremljena piletina, pirinač i brokoli): ~38 g P, 11 g M, 42 g UH, 6 g VL. Užina (jabuka i bademi): ~6 g P, 14 g M, 20 g UH, 5 g VL. Večera (omlet sa spanaćem i paradajzom): ~22 g P, 15 g M, 7 g UH, 3 g VL.</p>
+                    <small class="d-block mb-1">Dnevni okvir: ~81 g P • ~46 g M • ~103 g UH • ~19 g VL</small>
+                    <div class="progress mb-3" style="height: 10px;">
+                      <div class="progress-bar bg-success" style="width: 35%;"></div>
+                      <div class="progress-bar bg-warning" style="width: 45%;"></div>
+                      <div class="progress-bar bg-info" style="width: 20%;"></div>
+                    </div>
+                    <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planBrziDan">
+                      Detaljan pregled plana
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <button class="carousel-control-prev strelicaLevo" type="button" data-bs-target="#karuselPlanovi" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next strelicaDesno" type="button" data-bs-target="#karuselPlanovi" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="tabCiljeviMase">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="kartica">
+            <img src="./img/proba.jpg" class="karticaSlika" alt="Kalorijski deficit">
+            <div class="karticaTelo">
+              <span class="oznakaKategorije">CILJ • KALORIJSKI DEFICIT</span>
+              <h5>Kalorijski deficit</h5>
+              <p>Doručak (grčki jogurt, bobičasto voće, čia): ~16 g P, 7 g M, 24 g UH, 6 g VL. Ručak (piletina, tikvice i zelena salata): ~35 g P, 9 g M, 18 g UH, 5 g VL. Užina (jabuka i 10 g badema): ~3 g P, 7 g M, 17 g UH, 4 g VL. Večera (potaž od bundeve i tunjevina): ~25 g P, 8 g M, 16 g UH, 5 g VL.</p>
+              <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planDeficit">
+                Detaljan pregled plana
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="kartica">
+            <img src="./img/proba.jpg" class="karticaSlika" alt="Kalorijski suficit">
+            <div class="karticaTelo">
+              <span class="oznakaKategorije">CILJ • KALORIJSKI SUFICIT</span>
+              <h5>Kalorijski suficit</h5>
+              <p>Doručak (ovsena kaša, banana, puter od kikirikija): ~20 g P, 19 g M, 64 g UH, 9 g VL. Ručak (integralni pirinač, piletina, avokado): ~44 g P, 20 g M, 62 g UH, 8 g VL. Užina (smuti sa mlekom, bananom i ovsem): ~18 g P, 11 g M, 55 g UH, 7 g VL. Večera (kinoa, jaja i povrće): ~28 g P, 16 g M, 44 g UH, 6 g VL.</p>
+              <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planSuficit">
+                Detaljan pregled plana
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="tabTreningEnergija">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="kartica">
+            <img src="./img/proba.jpg" class="karticaSlika" alt="Sport i aktivnost">
+            <div class="karticaTelo">
+              <span class="oznakaKategorije">ZA AKTIVNE • VIŠE PROTEINA</span>
+              <h5>Sport i aktivnost</h5>
+              <p>Pre treninga (banana i ovas): ~10 g P, 6 g M, 52 g UH, 6 g VL. Posle treninga (piletina, integralni pirinač, brokoli): ~42 g P, 12 g M, 50 g UH, 7 g VL. Užina (čia puding i grčki jogurt): ~18 g P, 13 g M, 18 g UH, 8 g VL. Večera (riba i blitva): ~32 g P, 14 g M, 16 g UH, 5 g VL.</p>
+              <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planSport">
+                Detaljan pregled plana
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="kartica">
+            <img src="./img/proba.jpg" class="karticaSlika" alt="Balans i energija">
+            <div class="karticaTelo">
+              <span class="oznakaKategorije">NAJPOPULARNIJE • STABILNA ENERGIJA</span>
+              <h5>Balans i energija</h5>
+              <p>Doručak (avokado tost i jaje): ~16 g P, 18 g M, 32 g UH, 8 g VL. Ručak (kinoa salata sa povrćem): ~19 g P, 13 g M, 48 g UH, 7 g VL. Užina (zeleni smuti): ~10 g P, 6 g M, 28 g UH, 5 g VL. Večera (omlet sa spanaćem): ~22 g P, 15 g M, 6 g UH, 3 g VL.</p>
+              <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planBalans">
+                Detaljan pregled plana
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="tabZivotniStil">
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="kartica">
+            <img src="./img/proba.jpg" class="karticaSlika" alt="Start plan">
+            <div class="karticaTelo">
+              <span class="oznakaKategorije">POČETNI NIVO • 3 OBROKA + UŽINA</span>
+              <h5>Start plan</h5>
+              <p>Doručak (ovsena kaša): ~14 g P, 9 g M, 45 g UH, 7 g VL. Ručak (piletina, pirinač, brokoli): ~38 g P, 11 g M, 42 g UH, 6 g VL. Užina (bademi i jabuka): ~6 g P, 14 g M, 20 g UH, 5 g VL. Večera (salata sa tunjevinom): ~26 g P, 12 g M, 10 g UH, 4 g VL.</p>
+              <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planStart">
+                Detaljan pregled plana
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="kartica">
+            <img src="./img/proba.jpg" class="karticaSlika" alt="Mediteranski plan">
+            <div class="karticaTelo">
+              <span class="oznakaKategorije">NAVIKA • MASLINOVO ULJE, RIBA I VLAKNA</span>
+              <h5>Mediteranski plan</h5>
+              <p>Doručak (integralni tost, avokado i čeri paradajz): ~10 g P, 17 g M, 33 g UH, 8 g VL. Ručak (pečena riba, kuvani krompir i blitva): ~32 g P, 14 g M, 38 g UH, 6 g VL. Užina (grčki jogurt i šaka oraha): ~17 g P, 16 g M, 12 g UH, 3 g VL. Večera (kinoa salata sa povrćem i limunom): ~18 g P, 13 g M, 46 g UH, 7 g VL.</p>
+              <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planMediteranski">
+                Detaljan pregled plana
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="kartica">
+            <img src="./img/proba.jpg" class="karticaSlika" alt="Brzi radni dan">
+            <div class="karticaTelo">
+              <span class="oznakaKategorije">PRAKTIČNO • OBROCI DO 15 MINUTA</span>
+              <h5>Brzi radni dan</h5>
+              <p>Doručak (brzi voćni smuti sa grčkim jogurtom): ~15 g P, 6 g M, 34 g UH, 5 g VL. Ručak (unapred spremljena piletina, pirinač i brokoli): ~38 g P, 11 g M, 42 g UH, 6 g VL. Užina (jabuka i bademi): ~6 g P, 14 g M, 20 g UH, 5 g VL. Večera (omlet sa spanaćem i paradajzom): ~22 g P, 15 g M, 7 g UH, 3 g VL.</p>
+              <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planBrziDan">
+                Detaljan pregled plana
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="kartica">
+            <img src="./img/proba.jpg" class="karticaSlika" alt="Detoks dan">
+            <div class="karticaTelo">
+              <span class="oznakaKategorije">LAGANI DAN • HIDRATACIJA I VLAKNA</span>
+              <h5>Detoks dan</h5>
+              <p>Doručak (zeleni energetski smuti sa spanaćem): ~9 g P, 6 g M, 29 g UH, 6 g VL. Ručak (kinoa salata sa krastavcem i limunom): ~16 g P, 11 g M, 42 g UH, 7 g VL. Užina (čia puding sa jagodama): ~7 g P, 10 g M, 18 g UH, 8 g VL. Večera (kremasti potaž od bundeve): ~7 g P, 8 g M, 24 g UH, 6 g VL.</p>
+              <button type="button" class="btn btn-success dugmeKartica" data-bs-toggle="modal" data-bs-target="#planDetoks">
+                Detaljan pregled plana
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<br>
+<br>
+
+<!-- sekcija o nama i tri kartice sa bootstrap card stilom -->
+<div class="container mt-5" id="onama">
+  <h2 class="naslovSekcije">O NAMA</h2>
+
+  <div class="row align-items-center">
+    <div class="col-md-6 mb-4">
+      <img src="./img/o nama.jpg" class="img-fluid rounded-3" alt="O nama - Zeleni Zalogaj">
+    </div>
+    <div class="col-md-6 mb-4">
+      <h3>Zdrava ishrana bez komplikacija</h3>
+      <p>Zeleni Zalogaj je nastao sa idejom da pokaže da zdravi obroci mogu biti ukusni, jednostavni i prilagođeni svakodnevnom životu.</p>
+      <p>Na jednom mestu okupljamo proverene recepte, korisne savete i ideje za obroke koji pomažu da imaš više energije i bolji balans tokom dana.</p>
+      <a href="#kontakt" class="btn btn-success mt-2">Kontaktiraj nas</a>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-md-4 mb-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Prirodni sastojci</h5>
+          <p class="card-text">Fokus na svežim namirnicama, povrću, voću i obrocima koji se lako uklapaju u svaku kuhinju.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Jasni recepti</h5>
+          <p class="card-text">Bez nejasnih koraka — kratka lista sastojaka i jednostavna priprema za svaki dan.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Korisni saveti</h5>
+          <p class="card-text">Praktični tekstovi o navikama, užinama i balansiranju obroka bez strogih zabrana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- kontakt forma (bootstrap form elementi) -->
+<div class="container mt-5 mb-5" id="kontakt">
+  <h2 class="naslovSekcije">KONTAKT</h2>
+  <p>Pošalji nam poruku ili pitanje u vezi sa receptima i planovima ishrane.</p>
+
+  <div class="row">
+    <div class="col-md-7 mb-4">
+      <form>
+        <div class="mb-3">
+          <label for="imeKontakt" class="form-label">Ime i prezime</label>
+          <input type="text" class="form-control" id="imeKontakt" placeholder="Unesi ime">
+        </div>
+        <div class="mb-3">
+          <label for="emailKontakt" class="form-label">Email adresa</label>
+          <input type="email" class="form-control" id="emailKontakt" placeholder="ime@primer.com">
+        </div>
+        <div class="mb-3">
+          <label for="ciljKontakt" class="form-label">Cilj ishrane</label>
+          <select class="form-select" id="ciljKontakt">
+            <option selected>Izaberi cilj...</option>
+            <option>Start plan / Zdrave navike</option>
+            <option>Balans i energija</option>
+            <option>Sport i aktivnost</option>
+            <option>Kalorijski deficit</option>
+            <option>Kalorijski suficit</option>
+            <option>Detoks dan</option>
+            <option>Mediteranski plan</option>
+            <option>Brzi radni dan</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="porukaKontakt" class="form-label">Poruka</label>
+          <textarea class="form-control" id="porukaKontakt" rows="3" placeholder="Napiši svoju poruku..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Pošalji poruku</button>
+      </form>
+    </div>
+
+    <div class="col-md-5 mb-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Zeleni Zalogaj</h5>
+          <p class="card-text">Svakog dana donosimo jednostavne ideje za doručak, ručak, užinu i večeru.</p>
+          <p class="card-text mb-1"><strong>Email:</strong> kontakt@zelenizalogaj.rs</p>
+          <p class="card-text"><strong>Radno vreme:</strong> Pon – Sub, 09:00 – 18:00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- footer -->
+<footer class="bg-light border-top py-4 mt-5">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+    <p class="mb-2 mb-md-0"><strong>ZELENI ZALOGAJ</strong> — Zdravi obroci i korisni saveti</p>
+    <div>
+      <a href="#recepti" class="text-decoration-none text-secondary me-3">Recepti</a>
+      <a href="#blog" class="text-decoration-none text-secondary me-3">Blog</a>
+      <a href="#planovi" class="text-decoration-none text-secondary me-3">Planovi</a>
+      <a href="#onama" class="text-decoration-none text-secondary">O nama</a>
+    </div>
+  </div>
+</footer>
+
+<!-- bootstrap modali (otvaraju se na klik dugmica sa odgovarajucim data-bs-target) -->
+
+<div class="modal fade" id="modalZapocni">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Započni svoj plan ishrane</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>Izaberi pravac koji ti trenutno najviše odgovara:</p>
+        <ul>
+          <li><strong>Start plan</strong> — lagan početak i osnovne zdrave navike</li>
+          <li><strong>Balans i energija</strong> — stabilan nivo energije tokom dana</li>
+          <li><strong>Sport i aktivnost</strong> — obroci prilagođeni treningu i oporavku</li>
+          <li><strong>Kalorijski deficit / suficit</strong> — planovi prema cilju telesne mase</li>
+          <li><strong>Detoks dan</strong> — lagani obroci bogati vlaknima i hidratacijom</li>
+          <li><strong>Mediteranski plan</strong> — maslinovo ulje, riba, povrće i integralne žitarice</li>
+          <li><strong>Brzi radni dan</strong> — jednostavni obroci do 15 minuta za zauzete dane</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <a href="#planovi" class="btn btn-success" data-bs-dismiss="modal">Idi na planove</a>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- modali za planove ishrane -->
+<div class="modal fade" id="planStart">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Start plan — obroci i makronutrijenti po obroku</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Start plan">
+        <h6>Doručak: Ovsena kaša (5 kašika ovsa, 200 ml mleka, šaka šumskog voća)</h6>
+        <p>Proteini: ~14 g • Masti: ~9 g • Ugljeni hidrati: ~45 g • Vlakna: ~7 g</p>
+        <h6>Ručak: Grilovani pileći file (150 g), kuvani integralni pirinač (100 g) i brokoli</h6>
+        <p>Proteini: ~38 g • Masti: ~11 g • Ugljeni hidrati: ~42 g • Vlakna: ~6 g</p>
+        <h6>Užina: 1 jabuka i šaka badema (20 g)</h6>
+        <p>Proteini: ~6 g • Masti: ~14 g • Ugljeni hidrati: ~20 g • Vlakna: ~5 g</p>
+        <h6>Večera: Vitaminska salata (krastavac, paradajz, rukola, maslinovo ulje) sa tunjevinom (100 g)</h6>
+        <p>Proteini: ~26 g • Masti: ~12 g • Ugljeni hidrati: ~10 g • Vlakna: ~4 g</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="planBalans">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Balans i energija — obroci i makronutrijenti po obroku</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Balans i energija">
+        <h6>Doručak: 2 kriške integralnog hleba, pola avokada i 1 kuvano jaje</h6>
+        <p>Proteini: ~16 g • Masti: ~18 g • Ugljeni hidrati: ~32 g • Vlakna: ~8 g</p>
+        <h6>Ručak: Kinoa salata (100 g kuvane kinoe, krastavac, paprika, peršun, limun i ulje)</h6>
+        <p>Proteini: ~19 g • Masti: ~13 g • Ugljeni hidrati: ~48 g • Vlakna: ~7 g</p>
+        <h6>Užina: Zeleni smuti (1 banana, šaka spanaća, 200 ml mleka)</h6>
+        <p>Proteini: ~10 g • Masti: ~6 g • Ugljeni hidrati: ~28 g • Vlakna: ~5 g</p>
+        <h6>Večera: Omlet od 2 jaja sa spanaćem i svežom salatom</h6>
+        <p>Proteini: ~22 g • Masti: ~15 g • Ugljeni hidrati: ~6 g • Vlakna: ~3 g</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="planSport">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Sport i aktivnost — obroci i makronutrijenti po obroku</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Sport i aktivnost">
+        <h6>Pre treninga: 1 banana i 4 kašike ovsenih pahuljica</h6>
+        <p>Proteini: ~10 g • Masti: ~6 g • Ugljeni hidrati: ~52 g • Vlakna: ~6 g</p>
+        <h6>Posle treninga: Grilovani pileći file (170 g), integralni pirinač (120 g) i brokoli</h6>
+        <p>Proteini: ~42 g • Masti: ~12 g • Ugljeni hidrati: ~50 g • Vlakna: ~7 g</p>
+        <h6>Užina: Čia puding (3 kašike čie) sa 150 g grčkog jogurta i jagodama</h6>
+        <p>Proteini: ~18 g • Masti: ~13 g • Ugljeni hidrati: ~18 g • Vlakna: ~8 g</p>
+        <h6>Večera: Pečena riba (150 g), blitva i manji kuvani krompir</h6>
+        <p>Proteini: ~32 g • Masti: ~14 g • Ugljeni hidrati: ~16 g • Vlakna: ~5 g</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="planDeficit">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Kalorijski deficit — obroci i makronutrijenti po obroku</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Kalorijski deficit">
+        <h6>Doručak: 180 g grčkog jogurta, 1 kašika čia semenki i šaka bobičastog voća</h6>
+        <p>Proteini: ~16 g • Masti: ~7 g • Ugljeni hidrati: ~24 g • Vlakna: ~6 g</p>
+        <h6>Ručak: Grilovani pileći file (150 g), tikvice i velika zelena salata sa malo maslinovog ulja</h6>
+        <p>Proteini: ~35 g • Masti: ~9 g • Ugljeni hidrati: ~18 g • Vlakna: ~5 g</p>
+        <h6>Užina: 1 manja jabuka i 10 g badema</h6>
+        <p>Proteini: ~3 g • Masti: ~7 g • Ugljeni hidrati: ~17 g • Vlakna: ~4 g</p>
+        <h6>Večera: Potaž od bundeve (200 ml) i 90 g tunjevine u sopstvenom soku</h6>
+        <p>Proteini: ~25 g • Masti: ~8 g • Ugljeni hidrati: ~16 g • Vlakna: ~5 g</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="planSuficit">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Kalorijski suficit — obroci i makronutrijenti po obroku</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Kalorijski suficit">
+        <h6>Doručak: Ovsena kaša (6 kašika ovsa, 200 ml mleka, 1 banana i 1 kašika putera od kikirikija)</h6>
+        <p>Proteini: ~20 g • Masti: ~19 g • Ugljeni hidrati: ~64 g • Vlakna: ~9 g</p>
+        <h6>Ručak: Grilovani pileći file (170 g), kuvani integralni pirinač (140 g) i pola avokada</h6>
+        <p>Proteini: ~44 g • Masti: ~20 g • Ugljeni hidrati: ~62 g • Vlakna: ~8 g</p>
+        <h6>Užina: Smuti od 1 banane, 250 ml mleka, 3 kašike ovsenih pahuljica i kašičice meda</h6>
+        <p>Proteini: ~18 g • Masti: ~11 g • Ugljeni hidrati: ~55 g • Vlakna: ~7 g</p>
+        <h6>Večera: Kuvana kinoa (100 g), 2 jaja i povrće sa maslinovim uljem</h6>
+        <p>Proteini: ~28 g • Masti: ~16 g • Ugljeni hidrati: ~44 g • Vlakna: ~6 g</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="planDetoks">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Detoks dan — obroci i makronutrijenti po obroku</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Detoks dan">
+        <h6>Doručak: Zeleni energetski smuti (1 banana, šaka spanaća, 200 ml biljnog mleka)</h6>
+        <p>Proteini: ~9 g • Masti: ~6 g • Ugljeni hidrati: ~29 g • Vlakna: ~6 g</p>
+        <h6>Ručak: Kinoa salata (90 g kinoe, krastavac, paprika, peršun, limunov sok i ulje)</h6>
+        <p>Proteini: ~16 g • Masti: ~11 g • Ugljeni hidrati: ~42 g • Vlakna: ~7 g</p>
+        <h6>Užina: Čia puding (3 kašike čia semenki, kokosovo mleko i sveže jagode)</h6>
+        <p>Proteini: ~7 g • Masti: ~10 g • Ugljeni hidrati: ~18 g • Vlakna: ~8 g</p>
+        <h6>Večera: Kremasti potaž od bundeve (250 ml) sa semenkama bundeve</h6>
+        <p>Proteini: ~7 g • Masti: ~8 g • Ugljeni hidrati: ~24 g • Vlakna: ~6 g</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="planMediteranski">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Mediteranski plan — obroci i makronutrijenti po obroku</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Mediteranski plan">
+        <h6>Doručak: 2 kriške integralnog hleba, pola avokada, čeri paradajz i maslinovo ulje</h6>
+        <p>Proteini: ~10 g • Masti: ~17 g • Ugljeni hidrati: ~33 g • Vlakna: ~8 g</p>
+        <h6>Ručak: Pečena riba (150 g), kuvani krompir i blitva sa malo maslinovog ulja i limuna</h6>
+        <p>Proteini: ~32 g • Masti: ~14 g • Ugljeni hidrati: ~38 g • Vlakna: ~6 g</p>
+        <h6>Užina: 150 g grčkog jogurta i šaka oraha (20 g)</h6>
+        <p>Proteini: ~17 g • Masti: ~16 g • Ugljeni hidrati: ~12 g • Vlakna: ~3 g</p>
+        <h6>Večera: Kinoa salata (100 g kuvane kinoe, krastavac, paprika, peršun, limun i ulje)</h6>
+        <p>Proteini: ~18 g • Masti: ~13 g • Ugljeni hidrati: ~46 g • Vlakna: ~7 g</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="planBrziDan">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Brzi radni dan — obroci i makronutrijenti po obroku</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Brzi radni dan">
+        <h6>Doručak: Brzi voćni smuti (1 banana, šaka bobičastog voća, 150 g grčkog jogurta)</h6>
+        <p>Proteini: ~15 g • Masti: ~6 g • Ugljeni hidrati: ~34 g • Vlakna: ~5 g</p>
+        <h6>Ručak: Unapred pripremljen pileći file (150 g), pirinač (100 g) i brokoli</h6>
+        <p>Proteini: ~38 g • Masti: ~11 g • Ugljeni hidrati: ~42 g • Vlakna: ~6 g</p>
+        <h6>Užina: 1 jabuka i 20 g badema</h6>
+        <p>Proteini: ~6 g • Masti: ~14 g • Ugljeni hidrati: ~20 g • Vlakna: ~5 g</p>
+        <h6>Večera: Omlet od 2 jaja sa spanaćem i svežim paradajzom (~10 min)</h6>
+        <p>Proteini: ~22 g • Masti: ~15 g • Ugljeni hidrati: ~7 g • Vlakna: ~3 g</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- modali za blog tekstove -->
 <div class="modal fade" id="clanak1">
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
@@ -521,8 +1265,18 @@
       <div class="modal-body">
         <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Zablude o ugljenim hidratima">
         <p><strong>MITOVI O ISHRANI</strong> • Ana Petrović, dipl. nutricionista • 12. maj</p>
-        <p>Ugljeni hidrati su glavni izvor energije za mozak i mišiće. Problem ne nastaje zbog samih ugljenih hidrata, već zbog preteranog unosa rafinisanih šećera i belog brašna bez vlakana.</p>
-        <p>Kada biraš integralne žitarice, ovas, mahunarke, voće i povrće, dobijaš stabilnu energiju, bolju sitost i vlakna koja podržavaju varenje.</p>
+        <p>Ugljeni hidrati imaju energetsku vrednost od približno 4 kcal po gramu i predstavljaju primarni izvor glukoze za funkcionisanje mozga, centralnog nervnog sistema, eritrocita i rad skeletnih mišića. Kada uneseš ugljene hidrate, organizam ih razlaže do monosaharida (poput glukoze), koji ulaze u krvotok i uz pomoć insulina prelaze u ćelije gde se koriste za trenutnu energiju ili skladište u obliku glikogena u jetri i mišićima.</p>
+        <p>Zalihe glikogena u jetri kod odraslih osoba obično iznose oko 80–120 g i služe za održavanje stabilne glikemije između obroka i tokom noći, dok mišićni glikogen (često 300–500 g i više, zavisno od mišićne mase i nivoa treninga) služi kao lokalno gorivo za rad mišića. Telesna mast se nakuplja kada dugoročni dnevni unos energije premašuje ukupnu potrošnju energije organizma, a ne zato što si pojela porciju žitarica, voća ili mahunarki.</p>
+        <ul>
+          <li><strong>1. „Svi ugljeni hidrati goje i podižu šećer na isti način“:</strong> rafinisani proizvodi bez vlakana (beli hleb, lisnata peciva, kolači, zaslađeni sokovi) brzo se razlažu i vare, pa često dovode do bržeg skoka glukoze i insulinskog odgovora. Nasuprot tome, integralne žitarice, mahunarke, povrće i celo voće sadrže vlakna i druge nutrijente koji usporavaju varenje i apsorpciju glukoze.</li>
+          <li><strong>2. „Pirinač, krompir i testenina su sami po sebi previše kalorični“:</strong> sama namirnica često nije jedini razlog visoke kalorijske vrednosti već količina i dodaci. Na primer, 100 g kuvanog integralnog pirinča ima oko 110–120 kcal, dok 100 g kremaste testenine sa bogatim sosom od pavlake, sira i ulja može imati znatno više kalorija i zasićenih masti.</li>
+          <li><strong>3. „Ugljeni hidrati uveče se automatski pretvaraju u mast“:</strong> tokom večeri bazalni metabolizam i noćni procesi troše energiju, a glikemija i telesna težina zavise od ukupnog dnevnog i nedeljnog energetskog balansa. Kod osoba koje treniraju kasno popodne ili uveče, umerena količina ugljenih hidrata u večernjem obroku čak može pomoći oporavku glikogena i boljem snu.</li>
+          <li><strong>4. „Vlakna su samo sporedni dodatak“:</strong> dijetna vlakna čine nesvarljivi deo biljnih ugljenih hidrata i dele se na rastvorljiva i nerastvorljiva. Rastvorljiva vlakna (poput beta-glukana u ovsu i ječmu ili pektina u jabukama) u digestivnom traktu stvaraju gelastu strukturu koja usporava pražnjenje želuca i pomaže regulaciju glukoze i holesterola, dok nerastvorljiva vlakna povećavaju zapreminu stolice i podržavaju pokretljivost creva.</li>
+          <li><strong>5. „Potpuno izbacivanje ugljenih hidrata je najbrži i najbolji put do zdravlja“:</strong> naglo i drastično smanjenje ugljenih hidrata kod mnogih ljudi izaziva pad fizičke energije, smanjenu koncentraciju, glavobolju, zatvor (zbog manjeg unosa vlakana iz žitarica, voća i povrća) i kasniji povratak starih navika.</li>
+          <li><strong>6. „Voće treba izbegavati zbog fruktoze“:</strong> celo voće donosi vodu, vitamine (poput vitamina C i kalijuma), polifenole i vlakna, a žvakanje i vlakna znatno usporavaju apsorpciju šećera u poređenju sa voćnim sokovima bez vlakana.</li>
+          <li><strong>7. „Bez ugljenih hidrata nema sitosti“:</strong> najbolju i najdužu sitost daje kombinacija ugljenih hidrata bogatih vlaknima, kvalitetnih proteina (jaja, riba, živinsko meso, mlečni proizvodi, mahunarke) i umerene količine zdravih masti.</li>
+        </ul>
+        <p><strong>Praktičan zaključak:</strong> umesto potpunog izbacivanja, fokusiraj se na kvalitet i porciju — biraj integralni pirinač, ovas, kinou, pasulj, sočivo, povrće i celo voće, i uklopi ih u obrok zajedno sa proteinima i zdravim mastima.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
@@ -532,7 +1286,7 @@
 </div>
 
 <div class="modal fade" id="clanak2">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">Kako pravilna hidratacija ubrzava metabolizam i vraća energiju</h4>
@@ -540,7 +1294,16 @@
       </div>
       <div class="modal-body">
         <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Hidratacija">
-        <p>Čak i blaga dehidratacija može izazvati osećaj umora, glavobolju i pad koncentracije. Najlakša navika je da čaša vode stoji na stolu i da piješ ravnomerno tokom celog dana, a ne samo kad osetiš jaku žeđ.</p>
+        <p><strong>ZDRAVE NAVIKE</strong> • Maja Kostić • 4 min čitanja</p>
+        <p>Voda je osnovni gradivni i transportni medijum u ljudskom organizmu i kod odraslih najčešće čini oko 50–65% telesne mase, pri čemu mišićno tkivo sadrži znatno veći procenat vode nego masno tkivo. Kroz krvnu plazmu i međućelijsku tečnost voda prenosi glukozu, kiseonik, elektrolite i hormone do ćelija, dok preko bubrega pomaže uklanjanje metaboličkih nusproizvoda i održavanje ravnoteže tečnosti i minerala.</p>
+        <p>Kada unos tečnosti zaostaje za gubicima (kroz disanje, znojenje, urin i stolicu), zapremina plazme može blago da opadne, a srce i kardiovaskularni sistem moraju da rade uz veći napor da bi održali cirkulaciju i telesnu temperaturu. Čak i blaga dehidratacija — procenjena na oko 1–2% gubitka telesne mase kroz vodu — povezana je sa padom budnosti, sporijom reakcijom, većim subjektivnim osećajem napora i glavoboljom.</p>
+        <ul>
+          <li><strong>Metabolizam i potrošnja energije:</strong> voda ne zamenjuje uravnoteženu ishranu niti sagoreva masne naslage „sama od sebe“, ali adekvatna hidratacija podržava normalan rad ćelija i enzima uključenih u energetske procese. Unos vode (posebno hladnije vode) može izazvati kratkotrajan, umeren porast energetske potrošnje, dok čaša vode pre obroka kod nekih osoba doprinosi ranijem osećaju sitosti.</li>
+          <li><strong>Žeđ vs. glad i umor:</strong> centri za regulaciju žeđi i apetita nalaze se u bliskoj vezi u hipotalamusu, pa se blaga dehidratacija u praksi često tumači kao pad energije, pospanost ili želja za slatkom/slanom užinom.</li>
+          <li><strong>Izvori vode tokom dana:</strong> dnevne potrebe zavise od telesne mase, temperature, vlažnosti vazduha, ishrane i fizičke aktivnosti. Oko 20–30% vode u prosečnoj ishrani dolazi iz namirnica (krastavac, tikvice, paradajz, lisnato povrće, citrusi, bobičasto voće, supe i potaži), a ostatak iz vode i nezaslađenih napitaka.</li>
+          <li><strong>Elektroliti kod većeg znojenja:</strong> kod dužeg vežbanja, visokih temperatura ili obilnijeg znojenja gube se i elektroliti (posebno natrijum i kalijum), pa je uz vodu korisno imati i obrok ili namirnice koje ih nadoknađuju.</li>
+        </ul>
+        <p><strong>Praktična rutina:</strong> popij čašu vode nakon buđenja, drži flašicu na radnom mestu i rasporedi unos tokom celog dana umesto da pokušavaš da nadoknadiš veći deficit tek kasno uveče.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
@@ -550,7 +1313,7 @@
 </div>
 
 <div class="modal fade" id="clanak3">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">Zašto je doručak ključan za stabilan nivo šećera tokom dana</h4>
@@ -558,7 +1321,16 @@
       </div>
       <div class="modal-body">
         <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Doručak">
-        <p>Doručak koji spaja proteine, zdrave masti i vlakna (na primer ovsenu kašu sa voćem i semenkama ili jaja uz povrće i integralni hleb) pomaže da duže budeš sita i izbegneš naglu želju za slatkišima prepodne.</p>
+        <p><strong>ZDRAVI RECEPTI</strong> • Stefan Ilić • 5 min čitanja</p>
+        <p>Tokom noćnog sna organizam ne dobija novu hranu satima, pa jetra postepeno oslobađa glukozu iz zaliha glikogena kako bi nivo šećera u krvi ostao u bezbednom rasponu. U jutarnjim satima kod mnogih ljudi postoji i prirodni jutarnji hormonski ritam (uključujući kortizol i blagu jutarnju insulinsku rezistenciju), zbog čega sastav prvog obroka ima primetan uticaj na glikemijski odgovor.</p>
+        <p>Kada doručak čine uglavnom namirnice bogate brzim ugljenim hidratima i siromašne vlaknima, proteinima i mastima (na primer samo belo pecivo, kroasan ili slatke žitarice), varenje i apsorpcija glukoze su brzi. To često dovodi do naglog porasta šećera i insulina, a zatim i do bržeg pada glukoze i ponovnog osećaja gladi već nekoliko sati kasnije.</p>
+        <ul>
+          <li><strong>Uloga proteina u prvom obroku:</strong> uključivanje oko 15–25 g kvalitetnih proteina u doručak (npr. 2 jaja, 180–200 g grčkog jogurta, mladi sir ili kombinacija mlečnog proizvoda i semenki) stimuliše hormone sitosti i pomaže očuvanju mišićne mase.</li>
+          <li><strong>Uloga vlakana i zdravih masti:</strong> vlakna (iz ovsenih pahuljica, integralnog hleba, čia semenki, voća ili povrća) i umerene masti (avokado, orašasti plodovi, maslinovo ulje) usporavaju pražnjenje želuca i čine krivu šećera u krvi ravnomernijom.</li>
+          <li><strong>Uticaj na sledeće obroke („second-meal effect“):</strong> uravnotežen prvi obrok bogat vlaknima i niskog glikemijskog opterećenja kod mnogih osoba doprinosi povoljnijem odgovoru glukoze i nakon ručka.</li>
+          <li><strong>Individualni ritam i apetit:</strong> doručak ne mora da bude ogroman ako ti ujutru ne prija teška hrana, ali manji ili srednji obrok sa proteinom i vlaknima često je bolji od „praznog“ šećera ili preskakanja obroka koje vodi prejedanju uveče.</li>
+        </ul>
+        <p><strong>Praktičan primer:</strong> ovsena kaša kuvana u mleku ili vodi sa šakom bobičastog voća i kašikom čia semenki ili grčkog jogurta pruža postepenu energiju i dobru sitost.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
@@ -568,7 +1340,7 @@
 </div>
 
 <div class="modal fade" id="clanak4">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">Kako čitati deklaracije u supermarketu: Vodič za početnike</h4>
@@ -576,7 +1348,16 @@
       </div>
       <div class="modal-body">
         <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Deklaracije">
-        <p>Sastojci na deklaraciji uvek su poređani od onog kojeg ima najviše do onog kojeg ima najmanje. Ako su šećeri ili rafinisana biljna ulja na samom početku liste, proizvod je bolje svesti na povremeni izbor.</p>
+        <p><strong>ZDRAVE NAVIKE</strong> • Ana Petrović • 5 min čitanja</p>
+        <p>Prednja strana pakovanja u prodavnici služi pre svega marketingu — oznake poput „fit“, „protein“, „lagano“, „prirodno“ ili „bez dodate masti“ ne znače automatski da proizvod ima povoljan nutritivni profil ili nisku kalorijsku gustinu. Prave informacije nalaze se na poleđini ili bočnoj strani u spisku sastojaka i nutritivnoj tabeli.</p>
+        <p>U Evropi i Srbiji nutritivna deklaracija standardno prikazuje energetsku vrednost (u kJ i kcal) i količinu masti, zasićenih masnih kiselina, ugljenih hidrata, šećera, proteina i soli — najčešće na 100 g ili 100 ml proizvoda, a ponekad i po porciji.</p>
+        <ul>
+          <li><strong>Spisak sastojaka ide po opadajućoj masi:</strong> prvi sastojak je zastupljen u najvećoj količini, drugi u manjoj i tako redom. Ako je na samom početku šećer, sirup ili rafinisano ulje, to je važan signal za procenu proizvoda.</li>
+          <li><strong>Skriveni nazivi za šećere:</strong> u sastavu se šećeri mogu pojaviti pod različitim nazivima (saharoza, glukozni/fruktozni sirup, dekstroza, maltoza, med, koncentrat voćnog soka, ječmeni slad), dok u nutritivnoj tabeli „od čega šećeri“ sabira i prirodne i dodate šećere.</li>
+          <li><strong>Vlakna i so:</strong> kod hleba, peciva, žitarica i kreker-proizvoda koristan orijentir je viši sadržaj vlakana (često 5 g ili više na 100 g), dok kod grickalica, soseva i gotovih jela treba obratiti pažnju na količinu soli/natrijuma.</li>
+          <li><strong>Uvek poredi na 100 g / 100 ml:</strong> ako jedan proizvod navodi porciju od 30 g, a drugi od 50 g, jedino poređenje na 100 g daje realnu sliku o gustini kalorija, šećera, masti i proteina.</li>
+        </ul>
+        <p><strong>Praktičan korak:</strong> kada biraš između dva slična proizvoda (npr. dva jogurta, hleba ili granole), uporedi sastojke i vrednosti na 100 g i izaberi opciju sa više vlakana i proteina, a manje dodatog šećera i soli.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
@@ -586,7 +1367,7 @@
 </div>
 
 <div class="modal fade" id="clanak5">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">Zdrave masti: Koje ulje i namirnice birati za kuvanje?</h4>
@@ -594,7 +1375,16 @@
       </div>
       <div class="modal-body">
         <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Zdrave masti">
-        <p>Ekstra devičansko maslinovo ulje, avokado, orašasti plodovi, semenke i masnija riba odličan su izvor nezasićenih masti. Pošto su masti kalorične, dovoljno je da ih koristiš u umerenim količinama.</p>
+        <p><strong>VITAMINI &amp; SUPLEMENTI</strong> • Dr Marko Jovanović • 7 min čitanja</p>
+        <p>Masti imaju najveću energetsku gustinu među makronutrijentima — oko 9 kcal po gramu — i imaju ključne biološke funkcije u organizmu. Omogućavaju varenje i apsorpciju vitamina rastvorljivih u mastima (vitamini A, D, E i K), učestvuju u sintezi steroidnih hormona i ćelijskih membrana i obezbeđuju esencijalne masne kiseline (omega-6 i omega-3) koje telo ne može samo da sintetizuje.</p>
+        <p>U ishrani se masti najčešće posmatraju kroz zastupljenost zasićenih, mononezasićenih i polinezasićenih masnih kiselina. Smernice za zdravlje srca i krvnih sudova preporučuju da se deo zasićenih masti zameni nezasićenim mastima i da se izbegavaju industrijske transmasti.</p>
+        <ul>
+          <li><strong>Ekstra devičansko maslinovo ulje:</strong> bogato je mononezasićenim masnim kiselinama (posebno oleinskom kiselinom) i polifenolima; odlično je za salate, gotova jela, dinstanje i umerenu termičku obradu.</li>
+          <li><strong>Ulja za kuvanje i prženje:</strong> stabilnost ulja na toploti zavisi od masnokiselinskog sastava i stepena rafinisanja; rafinisana ulja sa višom tačkom dimljenja i većim udelom mononezasićenih masti pogodnija su za jače zagrevanje nego nerafinisana ulja osetljiva na visoku temperaturu.</li>
+          <li><strong>Celoviti izvori zdravih masti:</strong> avokado, orasi, bademi, lešnici, semenke lana, čia, suncokreta i bundeve, kao i plava/masna riba (losos, skuša, sardina) bogata omega-3 masnim kiselinama (EPA i DHA), donose uz masti i vlakna, vitamine, minerale ili proteine.</li>
+          <li><strong>Merilo kašikom:</strong> pošto 1 supena kašika ulja (~10–12 g) nosi približno 90–110 kcal, merenje kašikom ili kašičicom sprečava da obrok neplanirano dobije više stotina dodatnih kalorija.</li>
+        </ul>
+        <p><strong>Praktičan savet:</strong> koristi mericu za ulje prilikom pripreme jela, a ostatak dnevnih masti obezbedi kroz raznovrsne prirodne namirnice poput avokada, orašastih plodova, semenki i ribe.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
@@ -604,7 +1394,7 @@
 </div>
 
 <div class="modal fade" id="clanak6">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">Vodič za meal prep: Kako pripremiti obroke za celu radnu nedelju</h4>
@@ -612,7 +1402,16 @@
       </div>
       <div class="modal-body">
         <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Meal prep">
-        <p>Odvoji sat ili dva vikendom da skuvaš osnovu (pirinač, kinou ili piletinu) i opereš povrće. Tako tokom radnih dana samo sklapaš obrok za nekoliko minuta bez stresa.</p>
+        <p><strong>ISHRANA ZA SPORTISTE</strong> • Maja Kostić • 5 min čitanja</p>
+        <p>Priprema obroka unapred („meal prep“) je praktičan sistem organizacije ishrane koji smanjuje svakodnevni zamor od odlučivanja šta jesti kada si umorna, pomaže da imaš hranljive opcije pri ruci i olakšava držanje planiranih porcija. Ne mora da znači da nedeljom provedeš četiri sata u kuhinji niti da pet dana zaredom jedeš potpuno isto jelo.</p>
+        <p>Najfleksibilniji pristup je priprema osnovnih komponenti (baza) koje se tokom nedelje kombinuju na različite načine uz sveže dodatke, začine i prelive.</p>
+        <ul>
+          <li><strong>1. Bazni ugljeni hidrati:</strong> skuvaš unapred porciju integralnog pirinča, kinoe, ječma, testenine od celog zrna ili krompira i čuvaš u zatvorenim posudama u frižideru.</li>
+          <li><strong>2. Izvori proteina:</strong> pripremiš grilovani ili pečeni pileći/ćureći file, kuvana jaja, pečeni tofu, tunjevinu ili kuvane mahunarke (leblebije, pasulj, sočivo).</li>
+          <li><strong>3. Povrće i sveži dodaci:</strong> opereš i isečeš povrće za salate ili grilovanje, a osetljive sastojke (poput avokada, orašastih plodova ili dresinga) dodaš neposredno pred obrok da zadrže teksturu i svežinu.</li>
+          <li><strong>Bezbednost hrane i rok trajanja:</strong> topla jela brzo ohladi (u plićim posudama) i stavi u frižider; većina kuvanih obroka u frižideru može da stoji oko 3–4 dana, dok obroke za kraj nedelje možeš zamrznuti i odmrznuti po potrebi.</li>
+        </ul>
+        <p><strong>Praktičan primer:</strong> sa jednom turom kuvane kinoe, pečenog pilećeg filea i seckanog povrća jednog dana možeš napraviti toplu činiju, drugog dana osvežavajuću salatu sa limunom i maslinovim uljem, a trećeg dana brz obrok uz potaž ili omlet.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
@@ -622,7 +1421,7 @@
 </div>
 
 <div class="modal fade" id="clanak7">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">Zdrave užine koje sprečavaju napade gladi u popodnevnim satima</h4>
@@ -630,7 +1429,16 @@
       </div>
       <div class="modal-body">
         <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Zdrave užine">
-        <p>Za popodnevnu užinu najbolja kombinacija je nešto što drži sitost: šaka badema i jabuka, grčki jogurt sa bobičastim voćem ili čia puding.</p>
+        <p><strong>MRŠAVLJENJE</strong> • Stefan Ilić • 4 min čitanja</p>
+        <p>Popodnevni pad energije i pojačana želja za slatkim ili slanim grickalicama često su posledica dugog razmaka između ručka i večere, premalog ili nutritivno siromašnog ručka, nedovoljno sna prethodne noći ili mentalnog zamora. Dobro osmišljena užina ublažava glad i pomaže da na večeru ne sedneš pregladnela.</p>
+        <p>Ključ zasite užine je kombinovanje namirnica koje se sporije vare — pre svega vlakana uz proteine ili zdrave masti — umesto oslanjanja samo na proste šećere ili rafinisano brašno.</p>
+        <ul>
+          <li><strong>Zašto samostalni slatkiši često ne drže sitost:</strong> keksi, čokoladice ili zaslađena pića brzo podignu šećer u krvi i kratko pruže osećaj energije, ali nemaju dovoljno vlakana i proteina da održe sitost do večere.</li>
+          <li><strong>Kombinacija vlakna + protein / zdrava mast:</strong> jabuka ili kruška uz 15–20 g badema ili oraha, grčki jogurt sa bobičastim voćem, čia puding ili kriška integralnog hleba sa mladim sirom i povrćem daju uravnoteženiji odgovor.</li>
+          <li><strong>Pažnja na veličinu porcije:</strong> orašasti plodovi, semenke i puteri od orašastih plodova su izuzetno hranljivi, ali i energetski bogati (oko 160–200 kcal na 25–30 g), pa je korisno odvojiti malu činiju ili šaku umesto grickanja direktno iz velikog pakovanja.</li>
+          <li><strong>Brza provera pre uzimanja hrane:</strong> popij čašu vode i napravi kratku pauzu od nekoliko minuta da proceniš da li je u pitanju fizička glad ili potreba za predahom od posla/učenja.</li>
+        </ul>
+        <p><strong>Praktičan predlog:</strong> pripremi unapred 2–3 opcije užine (npr. grčki jogurt, voće i šaku badema) da ne posežeš za prvim što ti dođe pod ruku u popodnevnim satima.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
@@ -640,7 +1448,7 @@
 </div>
 
 <div class="modal fade" id="clanak8">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">Da li obrok posle 19 časova zaista usporava mršavljenje?</h4>
@@ -648,7 +1456,16 @@
       </div>
       <div class="modal-body">
         <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Večera">
-        <p>Same kalorije ne menjaju vrednost samo zato što je prošlo 19 časova. Važniji je ukupan dnevni unos i to da večera bude lagana i laka za varenje kako bi bolje spavala.</p>
+        <p><strong>MITOVI O ISHRANI</strong> • Ana Petrović • 4 min čitanja</p>
+        <p>Ideja da „sve što pojedeš posle 19 časova automatski ide u masti“ pojednostavljuje način na koji metabolizam funkcioniše. Organizam tokom večeri i spavanja i dalje troši energiju za disanje, rad srca, održavanje telesne temperature i ćelijsku obnovu, a telesna masa se menja prvenstveno pod uticajem ukupnog energetskog bilansa tokom dana i nedelje.</p>
+        <p>Ipak, vreme večere i sastav večernjeg obroka mogu imati značajan uticaj na varenje, kvalitet sna, jutarnji apetit i ukupni dnevni unos kalorija.</p>
+        <ul>
+          <li><strong>Dodatne kalorije kasno uveče:</strong> u praksi ljudi često ne dobijaju na težini zbog samog sata na zidu, već zato što večeri dodaju grickalice, slatkiše ili alkohol uz obrok ili ispred ekrana, čime prelaze svoj dnevni energetski cilj.</li>
+          <li><strong>Varenje i san:</strong> obilni, jako masni ili začinjeni obroci neposredno pred odlazak na spavanje mogu izazvati nelagodnost u stomaku, refluks/gorušicu i lošiji san; kraći i lošiji san narednog dana često je povezan sa pojačanom glađu i većom željom za energetski bogatom hranom.</li>
+          <li><strong>Dnevni ritam i metabolizam glukoze:</strong> kod većine ljudi tolerancija na glukozu i osetljivost na insulin su povoljnije ranije tokom dana nego kasno uveče, pa je često praktičnije da glavni obrok bude ranije, a večera umerena.</li>
+          <li><strong>Kasne smene i večernji treninzi:</strong> ako radiš, učiš ili treniraš kasnije uveče, manji, nutritivno uravnotežen obrok (npr. izvor proteina + povrće i umerena porcija ugljenih hidrata) bolji je izbor nego odlazak u krevet potpuno izgladnela.</li>
+        </ul>
+        <p><strong>Praktičan zaključak:</strong> važnije od strogog pravila „posle 19h“ jeste da večera bude umerena, lako svarljiva i uklapa se u tvoj ukupan dnevni plan, uz dovoljno vremena pre spavanja.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
@@ -658,7 +1475,7 @@
 </div>
 
 <div class="modal fade" id="clanak9">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">Šta jesti pre i posle treninga za bolji oporavak mišića</h4>
@@ -666,7 +1483,16 @@
       </div>
       <div class="modal-body">
         <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Ishrana i trening">
-        <p>Pre treninga prijaju lakše svarljivi ugljeni hidrati (poput banane ili ovsa), a posle treninga kombinacija proteina i ugljenih hidrata pomaže oporavak mišića.</p>
+        <p><strong>ISHRANA ZA SPORTISTE</strong> • Dr Marko Jovanović • 6 min čitanja</p>
+        <p>Pravilna ishrana pre i posle treninga pomaže da imaš raspoloživu energiju tokom vežbanja, smanjiš osećaj preranog zamora i podržiš oporavak i adaptaciju mišića. Konkretne potrebe zavise od vrste treninga (trening snage, trčanje, plivanje, timski sportovi), trajanja, intenziteta i ukupnog dnevnog unosa kalorija i makronutrijenata.</p>
+        <p>Tokom treninga mišići koriste glukozu iz krvi i mišićni glikogen, dok trening otpora/snage stimuliše sintezu mišićnih proteina (proces izgradnje i obnove mišićnih vlakana).</p>
+        <ul>
+          <li><strong>Obrok pre treninga:</strong> ako jedeš 1,5–3 sata pre treninga, odgovara uravnotežen obrok sa ugljenim hidratima, umerenim proteinima i manje masti i vlakana kako se varenje ne bi odužilo. Ako do treninga ima 30–60 minuta, češće prija manja, lakše svarljiva porcija ugljenih hidrata (npr. banana, ovsena kaša ili kriška integralnog hleba).</li>
+          <li><strong>Obrok posle treninga:</strong> unos kvalitetnih proteina (često oko 20–40 g po obroku, zavisno od telesne mase i cilja, uz dovoljan unos esencijalne aminokiseline leucin) podržava oporavak mišića, dok ugljeni hidrati pomažu obnovu zaliha glikogena — što je posebno važno kod intenzivnih, dugih ili učestalih treninga.</li>
+          <li><strong>Celodnevni unos je osnova:</strong> oporavak ne zavisi samo od „jednog obroka u 30 minuta posle treninga“, već od ukupnog dnevnog unosa proteina, energije, sna i hidratacije tokom cele nedelje.</li>
+          <li><strong>Rehidratacija:</strong> nadoknadi izgubljenu tečnost nakon treninga, a kod jačeg znojenja ili dužih treninga uključi i namirnice koje sadrže elektrolite (poput kalijuma i natrijuma).</li>
+        </ul>
+        <p><strong>Praktičan primer:</strong> pre treninga banana i nekoliko kašika ovsenih pahuljica, a posle treninga obrok sa piletinom, ribom, jajima ili mahunarkama uz integralni pirinač, krompir ili kinou i povrće.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
@@ -676,7 +1502,7 @@
 </div>
 
 <div class="modal fade" id="clanak10">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">5 brzih i laganih večera koje se spremaju za manje od 15 minuta</h4>
@@ -684,7 +1510,16 @@
       </div>
       <div class="modal-body">
         <img src="./img/proba.jpg" class="img-fluid modalSlika" alt="Brze večere">
-        <p>Tunjevina ili kuvana jaja uz veliku mešanu salatu, omlet sa povrćem, avokado tost ili potaž od bundeve su brzi obroci koji ne opterećuju pred spavanje.</p>
+        <p><strong>ZDRAVI RECEPTI</strong> • Maja Kostić • 5 min čitanja</p>
+        <p>Kada posle posla, škole ili treninga nemaš ni vremena ni volje za dugim kuvanjem, večera ispod 15 minuta je potpuno izvodljiva ako unapred držiš nekoliko osnovnih namirnica koje se brzo spremaju ili su već skuvane. Najbolja formula za brzu i balansiranu večeru je kombinacija izvora proteina, povrća i umerene količine zdravih masti ili složenih ugljenih hidrata.</p>
+        <ul>
+          <li><strong>1. Omlet sa spanaćem i čeri paradajzom (~8–10 min):</strong> umuti 2–3 jaja sa malo vode ili mleka, proprži na malo ulja i dodaj svež spanać i prepolovljen čeri paradajz dok jaja ne budu gotova; po želji dodaj malo mladog sira.</li>
+          <li><strong>2. Salata sa tunjevinom i hrskavim povrćem (~7 min):</strong> ocedi tunjevinu u sopstvenom soku i pomešaj je sa krastavcem, paprikom, zelenom salatom ili rukolom, limunovim sokom, začinima i kašičicom maslinovog ulja.</li>
+          <li><strong>3. Avokado tost sa jajetom (~8 min):</strong> tostiraj integralni hleb, izgnječi avokado sa limunovim sokom, solju i biberom, namaži na tost i upotpuni kuvanim, poširanim ili prženim jajetom.</li>
+          <li><strong>4. Brza salata sa već skuvanom kinoom ili pirinčem (~10 min):</strong> iskoristi pripremljenu bazu iz frižidera, dodaj sitno seckano povrće, peršun, limun i izvor proteina (npr. kuvano jaje, pasulj/leblebije ili tunjevinu).</li>
+          <li><strong>5. Zagrejan potaž uz semenke bundeve (~5–10 min):</strong> zagrej gotov domaći potaž od bundeve ili povrća i pospi ga semenkama bundeve i sa malo maslinovog ulja za bolju sitost i teksturu.</li>
+        </ul>
+        <p><strong>Kako da uvek budeš spremna:</strong> u ostavi i frižideru uvek imaj jaja, tunjevinu ili mahunarke u konzervi, smrznuto ili sveže povrće i jednu pripremljenu žitaricu ili integralni hleb.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-success" data-bs-dismiss="modal">Zatvori</button>
@@ -693,7 +1528,7 @@
   </div>
 </div>
 
-<!-- // modali za recepte -->
+<!-- modali sa receptima -->
 <div class="modal fade" id="salata">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -994,7 +1829,7 @@
   </div>
 </div>
 
-<!-- // bootstrap js -->
+<!-- bootstrap js da bi radili slajderi, modali, padajuci meni i tabovi -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
